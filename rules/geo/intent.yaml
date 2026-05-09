@@ -1,0 +1,73 @@
+rules:
+  - id: G3.1
+    description: "覆盖核心问题（用户可能问的50-100个问题）"
+    weight: 25
+    check_type: question_coverage
+    params:
+      min_questions: 3
+      requires_llm: true
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "覆盖核心问题≥80%"
+
+  - id: G3.2
+    description: "使用用户提问句式作为小标题"
+    weight: 25
+    check_type: question_heading
+    params:
+      requires_question_heading: true
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "H2/H3为疑问句式"
+
+  - id: G3.3
+    description: "直接回答问题（不超过50字）"
+    weight: 20
+    check_type: answer_conciseness
+    params:
+      max_answer_chars: 50
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "答案简洁直接"
+
+  - id: G3.4
+    description: "覆盖语义簇（同义词/相关词）"
+    weight: 15
+    check_type: semantic_cluster
+    params:
+      min_related_terms: 3
+      requires_llm: true
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "核心词+3个以上相关词"
+
+  - id: G3.5
+    description: "场景化描述（非抽象概念）"
+    weight: 15
+    check_type: scenario_detect
+    params:
+      requires_concrete_scenario: true
+      requires_llm: true
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "包含具体应用场景"

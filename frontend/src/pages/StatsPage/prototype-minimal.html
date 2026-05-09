@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEO-API 科技风格原型 - 极简星舰</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #fafbfc;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #f4f5f7;
+      --accent-primary: #0052cc;
+      --accent-secondary: #00875a;
+      --accent-tertiary: #6554c0;
+      --accent-warn: #ff8b00;
+      --accent-danger: #de350b;
+      --text-primary: #172b4d;
+      --text-secondary: #5e6c84;
+      --text-tertiary: #8993a4;
+      --border-color: #dfe1e6;
+      --shadow-sm: 0 1px 2px rgba(9, 30, 66, 0.08);
+      --shadow-md: 0 3px 8px rgba(9, 30, 66, 0.08);
+      --shadow-lg: 0 8px 24px rgba(9, 30, 66, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 40px 30px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .version {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      background: var(--bg-tertiary);
+      border-radius: 4px;
+      color: var(--text-secondary);
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      padding: 8px 16px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-primary);
+      color: #fff;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .metric-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .metric-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .metric-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .metric-icon {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-size: 1.2rem;
+    }
+
+    .icon-blue { background: rgba(0, 82, 204, 0.1); color: var(--accent-primary); }
+    .icon-green { background: rgba(0, 135, 90, 0.1); color: var(--accent-secondary); }
+    .icon-purple { background: rgba(101, 84, 192, 0.1); color: var(--accent-tertiary); }
+    .icon-orange { background: rgba(255, 139, 0, 0.1); color: var(--accent-warn); }
+
+    .metric-value {
+      font-family: 'Space Mono', monospace;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .metric-trend {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+    }
+
+    .trend-up { color: var(--accent-secondary); }
+    .trend-down { color: var(--accent-danger); }
+    .trend-neutral { color: var(--text-tertiary); }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .chart-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .chart-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .chart-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-tertiary);
+      padding: 4px;
+      border-radius: 8px;
+    }
+
+    .chart-tab {
+      padding: 6px 12px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .chart-tab.active {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chart-container {
+      height: 280px;
+      position: relative;
+    }
+
+    .donut-container {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .donut-chart {
+      width: 200px;
+      height: 200px;
+      position: relative;
+    }
+
+    .donut-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    .donut-value {
+      font-family: 'Space Mono', monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .donut-label {
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+    }
+
+    .grade-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .legend-label {
+      flex: 1;
+      color: var(--text-secondary);
+    }
+
+    .legend-value {
+      font-family: 'Space Mono', monospace;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .score-breakdown {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .breakdown-header {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .breakdown-content {
+      padding: 24px 28px;
+    }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .score-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .score-label {
+      width: 80px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .score-bar-container {
+      flex: 1;
+      height: 10px;
+      background: var(--bg-tertiary);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      transition: width 1s ease-out;
+    }
+
+    .fill-dso { background: linear-gradient(90deg, #0052cc, #00875a); }
+    .fill-seo { background: linear-gradient(90deg, #00875a, #00b8d9); }
+    .fill-geo { background: linear-gradient(90deg, #6554c0, #00875a); }
+
+    .score-value {
+      width: 50px;
+      text-align: right;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .recent-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .recent-header {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .recent-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .view-all {
+      font-size: 0.8rem;
+      color: var(--accent-primary);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .recent-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .recent-table th {
+      padding: 14px 28px;
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--bg-tertiary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .recent-table td {
+      padding: 16px 28px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .recent-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .recent-table tr:hover td {
+      background: var(--bg-tertiary);
+    }
+
+    .platform-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: var(--bg-tertiary);
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .grade-s { background: #00875a; color: #fff; }
+    .grade-a { background: #0052cc; color: #fff; }
+    .grade-b { background: #6554c0; color: #fff; }
+    .grade-c { background: #ff8b00; color: #fff; }
+    .grade-d { background: #de350b; color: #fff; }
+
+    .score-chip {
+      font-family: 'Space Mono', monospace;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="logo">GEO-API</span>
+        <span class="version">v2.0</span>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn">概览</button>
+        <button class="nav-btn active">审核</button>
+        <button class="nav-btn">历史</button>
+        <button class="nav-btn">设置</button>
+      </nav>
+    </header>
+
+    <section class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">累计审核</span>
+          <div class="metric-icon icon-blue">◎</div>
+        </div>
+        <div class="metric-value">1,284</div>
+        <div class="metric-trend trend-up">↑ 12.5% 较上周</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">平均分数</span>
+          <div class="metric-icon icon-green">▲</div>
+        </div>
+        <div class="metric-value">86.5</div>
+        <div class="metric-trend trend-up">↑ 3.2 较上月</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">通过率</span>
+          <div class="metric-icon icon-purple">◉</div>
+        </div>
+        <div class="metric-value">94.2%</div>
+        <div class="metric-trend trend-neutral">— 持平</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">今日审核</span>
+          <div class="metric-icon icon-orange">●</div>
+        </div>
+        <div class="metric-value">127</div>
+        <div class="metric-trend trend-up">↑ 8 较昨日</div>
+      </div>
+    </section>
+
+    <section class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">评分趋势</span>
+          <div class="chart-tabs">
+            <button class="chart-tab active">7天</button>
+            <button class="chart-tab">30天</button>
+            <button class="chart-tab">90天</button>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">等级分布</span>
+        </div>
+        <div class="donut-container">
+          <div class="donut-chart">
+            <canvas id="donutChart"></canvas>
+            <div class="donut-center">
+              <div class="donut-value">94%</div>
+              <div class="donut-label">通过率</div>
+            </div>
+          </div>
+          <div class="grade-legend">
+            <div class="legend-item">
+              <div class="legend-dot" style="background: #00875a"></div>
+              <span class="legend-label">S级</span>
+              <span class="legend-value">128</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background: #0052cc"></div>
+              <span class="legend-label">A级</span>
+              <span class="legend-value">653</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background: #6554c0"></div>
+              <span class="legend-label">B级</span>
+              <span class="legend-value">428</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background: #ff8b00"></div>
+              <span class="legend-label">C级</span>
+              <span class="legend-value">61</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background: #de350b"></div>
+              <span class="legend-label">D级</span>
+              <span class="legend-value">14</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="score-breakdown" style="margin-bottom: 32px;">
+      <div class="breakdown-header">三维评分明细</div>
+      <div class="breakdown-content">
+        <div class="score-row">
+          <span class="score-label">DSO</span>
+          <div class="score-bar-container">
+            <div class="score-bar-fill fill-dso" style="width: 87.5%"></div>
+          </div>
+          <span class="score-value">87.5</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">SEO</span>
+          <div class="score-bar-container">
+            <div class="score-bar-fill fill-seo" style="width: 92.3%"></div>
+          </div>
+          <span class="score-value">92.3</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">GEO</span>
+          <div class="score-bar-container">
+            <div class="score-bar-fill fill-geo" style="width: 85.8%"></div>
+          </div>
+          <span class="score-value">85.8</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="recent-section">
+      <div class="recent-header">
+        <span class="recent-title">最近审核</span>
+        <span class="view-all">查看全部 →</span>
+      </div>
+      <table class="recent-table">
+        <thead>
+          <tr>
+            <th>平台</th>
+            <th>标题</th>
+            <th>总分</th>
+            <th>等级</th>
+            <th>时间</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="platform-badge">抖音</span></td>
+            <td>成都春熙路必吃美食清单｜本地人推荐不踩雷</td>
+            <td><span class="score-chip" style="color: #00875a">92.5</span></td>
+            <td><span class="grade-badge grade-s">S</span></td>
+            <td>3分钟前</td>
+          </tr>
+          <tr>
+            <td><span class="platform-badge">小红书</span></td>
+            <td>2024最全护肤成分指南｜教你选对不踩坑</td>
+            <td><span class="score-chip" style="color: #0052cc">88.3</span></td>
+            <td><span class="grade-badge grade-a">A</span></td>
+            <td>15分钟前</td>
+          </tr>
+          <tr>
+            <td><span class="platform-badge">微信</span></td>
+            <td>在线教育平台如何通过SEO提升曝光率</td>
+            <td><span class="score-chip" style="color: #6554c0">76.8</span></td>
+            <td><span class="grade-badge grade-b">B</span></td>
+            <td>1小时前</td>
+          </tr>
+          <tr>
+            <td><span class="platform-badge">百家号</span></td>
+            <td>夏季旅游目的地推荐｜避暑胜地Top10</td>
+            <td><span class="score-chip" style="color: #0052cc">89.1</span></td>
+            <td><span class="grade-badge grade-a">A</span></td>
+            <td>2小时前</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    const trendCtx = document.getElementById('trendChart').getContext('2d');
+    new Chart(trendCtx, {
+      type: 'line',
+      data: {
+        labels: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
+        datasets: [{
+          label: 'DSO',
+          data: [82, 85, 88, 86, 89, 87, 88],
+          borderColor: '#0052cc',
+          backgroundColor: 'rgba(0, 82, 204, 0.05)',
+          fill: true,
+          tension: 0.4,
+          borderWidth: 2,
+          pointRadius: 0,
+          pointHoverRadius: 6
+        }, {
+          label: 'SEO',
+          data: [78, 82, 85, 88, 90, 91, 92],
+          borderColor: '#00875a',
+          backgroundColor: 'rgba(0, 135, 90, 0.05)',
+          fill: true,
+          tension: 0.4,
+          borderWidth: 2,
+          pointRadius: 0,
+          pointHoverRadius: 6
+        }, {
+          label: 'GEO',
+          data: [80, 83, 84, 85, 86, 85, 86],
+          borderColor: '#6554c0',
+          backgroundColor: 'rgba(101, 84, 192, 0.05)',
+          fill: true,
+          tension: 0.4,
+          borderWidth: 2,
+          pointRadius: 0,
+          pointHoverRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              usePointStyle: true,
+              padding: 20,
+              font: { family: 'Noto Sans SC', size: 12 }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { font: { family: 'Noto Sans SC' } }
+          },
+          y: {
+            min: 70,
+            max: 100,
+            grid: { color: '#f4f5f7' },
+            ticks: {
+              font: { family: 'Space Mono', size: 11 },
+              callback: value => value
+            }
+          }
+        },
+        interaction: {
+          intersect: false,
+          mode: 'index'
+        }
+      }
+    });
+
+    const donutCtx = document.getElementById('donutChart').getContext('2d');
+    new Chart(donutCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['S级', 'A级', 'B级', 'C级', 'D级'],
+        datasets: [{
+          data: [128, 653, 428, 61, 14],
+          backgroundColor: ['#00875a', '#0052cc', '#6554c0', '#ff8b00', '#de350b'],
+          borderWidth: 0,
+          hoverOffset: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '75%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: context => {
+                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                const percentage = ((context.raw / total) * 100).toFixed(1);
+                return `${context.label}: ${context.raw} (${percentage}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

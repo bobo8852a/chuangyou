@@ -1,0 +1,74 @@
+rules:
+  - id: A-D1
+    description: "收藏率权重提升（结尾引导收藏）"
+    weight: 15
+    check_type: collect_guide_detect
+    params:
+      guide_patterns: ["建议收藏", "收藏留存", "先收藏", "记得收藏", "存一下"]
+    applicable_platforms: [douyin]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: A-D2
+    description: "7天长效考核（无需短期焦虑）"
+    weight: 0
+    check_type: advisory
+    params:
+      note: "内容发布后按7天长效考核，关注长期趋势"
+    applicable_platforms: [douyin]
+    applicable_types: [copy, script]
+
+  - id: A-D3
+    description: "评论区预埋观点性问题引导互动"
+    weight: 10
+    check_type: comment_engagement
+    params:
+      patterns: ["你觉得", "你会选", "你怎么看", "有没有", "是不是"]
+    applicable_platforms: [douyin, xiaohongshu, shipinhao]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: A-D4
+    description: "搜索价值在第一眼体现（前3秒点明价值）"
+    weight: 15
+    check_type: first_3_seconds_value
+    params:
+      applicable_platforms: [douyin, xiaohongshu, shipinhao]
+    applicable_types: [script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: A-D5
+    description: "深度互动引导（引导有价值评论）"
+    weight: 10
+    check_type: deep_engagement_guide
+    params:
+      patterns: ["分享你的", "你有过", "你的经验", "来说说", "评论区聊聊"]
+    applicable_platforms: [douyin, xiaohongshu, shipinhao]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: A-D6
+    description: "避免纯AI无二次创作（降权30%）"
+    weight: 50
+    check_type: ai_rewrite_check
+    params:
+      requires_llm: true
+      penalty: 30
+    applicable_platforms: [douyin]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0

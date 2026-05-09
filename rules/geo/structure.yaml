@@ -1,0 +1,90 @@
+rules:
+  - id: G1.1
+    description: "标题层级清晰（H1→H2→H3不跳级）"
+    weight: 20
+    check_type: heading_hierarchy
+    params:
+      ordered: true
+      no_skip: true
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "层级有序，无跳级"
+
+  - id: G1.2
+    description: "采用问答式/清单式/步骤式结构"
+    weight: 20
+    check_type: structure_format
+    params:
+      supported_formats: [qa, checklist, step_by_step]
+      min_formats: 1
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "至少采用一种结构"
+
+  - id: G1.3
+    description: "段落长度合理（≤7行，导语≤4行）"
+    weight: 15
+    check_type: paragraph_length_geo
+    params:
+      max_body_lines: 7
+      max_lead_lines: 4
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "符合长度限制"
+
+  - id: G1.4
+    description: "使用高频逻辑标记"
+    weight: 15
+    check_type: logic_word_match
+    params:
+      patterns: ["首先", "其次", "然后", "因此", "所以", "另外", "此外", "总之", "综上所述", "一方面", "另一方面"]
+      min_per_500_chars: 3
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "每500字≥3个逻辑词"
+
+  - id: G1.5
+    description: "包含表格/列表/对比结构"
+    weight: 15
+    check_type: structured_element
+    params:
+      supported_elements: [table, list, comparison]
+      min_elements: 1
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "至少1个结构化元素"
+
+  - id: G1.6
+    description: "核心答案在首段（BLUF原则，前40-60字）"
+    weight: 15
+    check_type: bluf_detect
+    params:
+      position: first_60_chars
+      requires_core_answer: true
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "首段前40-60字含核心答案"

@@ -1,0 +1,124 @@
+rules:
+  - id: B0
+    description: "前100字/前3行抓住用户（钩子句检测）"
+    weight: 15
+    check_type: hook_detect
+    params:
+      position: first_100_chars_or_3_lines
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: B1
+    description: "直接回应用户搜索疑问"
+    weight: 15
+    check_type: question_answer_match
+    params:
+      question_patterns: ["怎么", "如何", "什么", "为什么", "哪里", "哪个", "能不能", "可以"]
+      requires_llm: false
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: B2
+    description: "关键词自然植入3-5次（密度3%-5%）"
+    weight: 15
+    check_type: keyword_distribution
+    params:
+      min_occurrences: 3
+      max_occurrences: 5
+      min_density: 0.03
+      max_density: 0.05
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: B3
+    description: "有差异化/原创信息"
+    weight: 10
+    check_type: originality_detect
+    params:
+      requires_llm: true
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: B4
+    description: "有明确的收尾/引导（动作词检测）"
+    weight: 10
+    check_type: action_word_match
+    params:
+      patterns: ["建议收藏", "点赞", "关注", "评论", "在看", "转发", "试试", "去体验", "下单", "咨询"]
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: B5
+    description: "前3段内快速衔接解决路径"
+    weight: 10
+    check_type: solution_path_detect
+    params:
+      position: first_3_paragraphs
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: B6
+    description: "采用结构化写作（分点/列表/问答）"
+    weight: 10
+    check_type: structure_format
+    params:
+      supported_formats: [bullet_list, numbered_list, qa, table]
+      min_elements: 1
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: B7
+    description: "包含可验证的数据/案例"
+    weight: 10
+    check_type: data_case_detect
+    params:
+      number_pattern: '\d+[%％万亿千百十]|\d+[\.\d]*[万亿千百十]?[元块个次人]'
+      min_matches: 1
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: B8
+    description: "信息密度达标（每300字≥1个核心知识点）"
+    weight: 5
+    check_type: info_density
+    params:
+      interval_chars: 300
+      min_knowledge_points: 1
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0

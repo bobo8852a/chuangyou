@@ -1,0 +1,61 @@
+rules:
+  - id: X1
+    description: "违禁词检测（广告法禁用词）"
+    check_type: forbidden_word
+    params:
+      dictionary: dictionaries/forbidden_words.txt
+      action: replace_or_delete
+    veto: true
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+
+  - id: X2
+    description: "导流词检测"
+    check_type: forbidden_word
+    params:
+      patterns: ["加V", "私信我", "思我", "滴滴", "加微信", "扫码加", "联系我"]
+      action: replace_or_delete
+    veto: true
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+
+  - id: X3
+    description: "关键词堆砌检测（密度>8%）"
+    check_type: keyword_stuffing
+    params:
+      max_density: 0.08
+      action: optimize_distribution
+    veto: true
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+
+  - id: X4
+    description: "纯AI痕迹检测（无二次创作特征）"
+    check_type: ai_trace_detect
+    params:
+      requires_llm: true
+      action: add_personalize
+    veto: true
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+
+  - id: X5
+    description: "过度营销检测（频繁引导、遮挡核心内容）"
+    check_type: over_marketing
+    params:
+      max_cta_ratio: 0.15
+      action: adjust_promotion
+    veto: true
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+
+  - id: X6
+    description: "敏感话题检测（政治/医疗/金融等无资质内容）"
+    check_type: sensitive_topic
+    params:
+      categories: [politics, medical, finance, legal]
+      requires_auth: true
+      action: block_or_flag
+    veto: true
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]

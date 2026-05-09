@@ -1,0 +1,59 @@
+rules:
+  - id: G4.1
+    description: "包含具体数据（带单位的数字）"
+    weight: 30
+    check_type: data_point_count
+    params:
+      number_pattern: '\d+(\.\d+)?\s*(%|％|万|亿|千|百|十|元|块|个|次|人|天|周|月|年|件|家|倍|度)'
+      min_per_500_chars: 3
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "每500字≥3个具体数据"
+
+  - id: G4.2
+    description: "数据来源明确"
+    weight: 25
+    check_type: data_source_trace
+    params:
+      requires_source: true
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "数据有来源标注"
+
+  - id: G4.3
+    description: "数据可验证"
+    weight: 25
+    check_type: data_verifiable
+    params:
+      requires_verifiable: true
+      requires_llm: true
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "数据来自可查证来源"
+
+  - id: G4.4
+    description: "避免模糊表达"
+    weight: 20
+    check_type: vague_expression
+    params:
+      vague_patterns: ["很多", "大约", "大概", "可能", "或许", "左右", "上下", "若干", "一些", "不少", "大量", "绝大部分"]
+      max_ratio: 0.1
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "模糊表达占比<10%"

@@ -1,0 +1,38 @@
+{
+  "name": "geo-api-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src/"
+  },
+  "dependencies": {
+    "antd": "^5.22",
+    "@ant-design/icons": "^5.5",
+    "react": "^18.3",
+    "react-dom": "^18.3",
+    "react-router-dom": "^6.28",
+    "axios": "^1.7",
+    "zustand": "^5.0",
+    "echarts": "^5.5",
+    "echarts-for-react": "^3.0",
+    "react-markdown": "^9.0",
+    "rehype-highlight": "^7.0",
+    "react-diff-viewer-continued": "^3.4",
+    "dayjs": "^1.11"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3",
+    "@types/react-dom": "^18.3",
+    "@typescript-eslint/eslint-plugin": "^8.15",
+    "@typescript-eslint/parser": "^8.15",
+    "@vitejs/plugin-react": "^4.3",
+    "eslint": "^8.57",
+    "eslint-plugin-react-hooks": "^4.6",
+    "typescript": "^5.6",
+    "vite": "^6.0"
+  }
+}

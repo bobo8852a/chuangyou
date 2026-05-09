@@ -1,0 +1,92 @@
+platforms:
+  douyin:
+    display_name: "抖音"
+    rule_sets:
+      - common_title_rules
+      - common_body_rules
+      - common_safety_rules
+      - dso_title_ext
+      - dso_keyword_layout
+      - dso_publish_strategy
+      - dso_algorithm_2026
+    content_types:
+      - copywriting
+      - video_script
+    industries:
+      - local_life
+      - beauty
+      - education
+      - travel
+      - ecommerce
+  wechat:
+    display_name: "公众号"
+    rule_sets:
+      - common_title_rules
+      - common_body_rules
+      - common_safety_rules
+      - seo_title_ext
+      - seo_body_ext
+      - seo_safety_ext
+    content_types:
+      - copywriting
+    industries:
+      - local_life
+      - beauty
+      - education
+      - travel
+      - ecommerce
+  xiaohongshu:
+    display_name: "小红书"
+    rule_sets:
+      - common_title_rules
+      - common_body_rules
+      - common_safety_rules
+      - dso_title_ext
+      - dso_keyword_layout
+      - dso_publish_strategy
+      - dso_algorithm_2026
+    content_types:
+      - copywriting
+      - video_script
+    industries:
+      - local_life
+      - beauty
+      - education
+      - travel
+      - ecommerce
+  baijiahao:
+    display_name: "百家号"
+    rule_sets:
+      - common_title_rules
+      - common_body_rules
+      - common_safety_rules
+      - seo_title_ext
+      - seo_body_ext
+      - seo_safety_ext
+    content_types:
+      - copywriting
+    industries:
+      - local_life
+      - beauty
+      - education
+      - travel
+      - ecommerce
+  shipinhao:
+    display_name: "视频号"
+    rule_sets:
+      - common_title_rules
+      - common_body_rules
+      - common_safety_rules
+      - dso_title_ext
+      - dso_keyword_layout
+      - dso_publish_strategy
+      - dso_algorithm_2026
+    content_types:
+      - copywriting
+      - video_script
+    industries:
+      - local_life
+      - beauty
+      - education
+      - travel
+      - ecommerce

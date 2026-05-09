@@ -1,0 +1,21 @@
+weights:
+  dso: 0.35
+  seo: 0.35
+  geo: 0.30
+
+severity_multipliers:
+  error: 0.0
+  warning: 0.7
+  info: 1.0
+
+grades:
+  - range: [90, 100]
+    grade: S
+  - range: [75, 89]
+    grade: A
+  - range: [60, 74]
+    grade: B
+  - range: [40, 59]
+    grade: C
+  - range: [0, 39]
+    grade: D

@@ -1,0 +1,144 @@
+meta:
+  industry: ecommerce
+  name: 电商带货
+  description: 商品推荐、直播带货、电商种草类内容审核模板
+  version: "1.0"
+  content_types:
+    - copywriting
+    - video_script
+
+title_patterns:
+  preferred:
+    - pattern: ".*?(测评|对比|推荐|好物|必买).*"
+      description: "种草类内容"
+      score_boost: 5
+    - pattern: ".*?(优惠|折扣|活动|福利|特价).*"
+      description: "促销信息"
+      score_boost: 4
+    - pattern: ".*?(平价|性价比|学生党|百元).*"
+      description: "价格敏感"
+      score_boost: 3
+  forbidden:
+    - pattern: ".*?(最低价|最便宜|全网最低|史上最低).*"
+      description: "价格承诺"
+      severity: error
+    - pattern: ".*?(永久|终身|一辈子|一次购买).*"
+      description: "时效承诺"
+      severity: error
+
+body_structure:
+  copywriting:
+    min_length: 200
+    max_length: 2000
+    required_sections:
+      - name: 产品介绍
+        position: first_100_chars
+        description: "产品名称/品牌"
+      - name: 卖点展示
+        position: middle
+        description: "核心卖点/使用场景"
+      - name: 购买信息
+        position: last_30%
+        description: "价格/优惠/购买方式"
+    recommended_elements:
+      - 产品参数
+      - 使用方法
+      - 注意事项
+      - 售后说明
+      - 价格对比
+
+  video_script:
+    min_length: 300
+    max_length: 3000
+    required_sections:
+      - name: 产品展示
+        position: first_5_seconds
+        description: "产品外观/效果"
+      - name: 功能演示
+        position: middle
+        description: "核心功能展示"
+      - name: 购买引导
+        position: last_20%
+        description: "优惠信息/购买链接"
+    time_structure:
+      - phase: 开场
+        duration: "0-5s"
+        requirement: "产品展示/痛点引入"
+      - phase: 演示
+        duration: "5-80%"
+        requirement: "功能/效果展示"
+      - phase: 引导
+        duration: "最后20%"
+        requirement: "优惠信息+购买引导"
+
+keyword_requirements:
+  min_keywords: 3
+  max_keywords: 10
+  placement:
+    - position: title
+      required: true
+      count: 1-2
+    - position: first_paragraph
+      required: true
+      count: 2-3
+    - position: body
+      required: false
+      count: 3-5
+  product_keywords:
+    enabled: true
+    description: "产品相关关键词"
+    required_elements:
+      - 产品名称
+      - 品牌名称
+      - 核心卖点
+
+platform_specific:
+  douyin:
+    video_duration:
+      min: 15
+      max: 180
+      optimal: 60
+    product_tag: required_for_commerce
+    live_commerce_rules:
+      - "价格需与实际一致"
+      - "库存需实时更新"
+      - "不得虚假宣传"
+  xiaohongshu:
+    image_count:
+      min: 3
+      max: 9
+    product_disclosure: required
+    price_transparency: required
+  wechat:
+    article_length:
+      min: 500
+      max: 3000
+    purchase_link: allowed
+    after_sales_info: recommended
+
+safety_keywords:
+  forbidden:
+    - "最低价"
+    - "全网最低"
+    - "史上最低"
+    - "永久有效"
+    - "终身质保"
+    - "假一赔万"
+    - "包治百病"
+  sensitive_categories:
+    - 价格承诺
+    - 功效承诺
+    - 售后承诺
+  special_requirements:
+    - "价格需真实有效"
+    - "库存需如实标注"
+    - "功效宣传需有依据"
+    - "对比需公平客观"
+
+examples:
+  good_title:
+    - "实测10款洗面奶，这款性价比最高！"
+    - "限时优惠！这款耳机直降200，手慢无"
+  bad_title:
+    - "全网最低价！这款耳机比官网便宜一半"
+    - "永久质保！买一次用一辈子"

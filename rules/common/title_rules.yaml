@@ -1,0 +1,69 @@
+rules:
+  - id: T0
+    description: "标题前5字包含核心关键词"
+    weight: 20
+    check_type: keyword_position
+    params:
+      position: first_5_chars
+      match_mode: contains
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: T1
+    description: "标题可读且无关键词堆砌（重复词密度<20%）"
+    weight: 15
+    check_type: keyword_density
+    params:
+      max_density: 0.2
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: T2
+    description: "标题包含明确价值/结果描述"
+    weight: 15
+    check_type: semantic_value
+    params:
+      requires_llm: false
+      patterns: ["学会", "搞定", "解决", "提升", "掌握", "实现", "做到", "拿下", "逆袭", "翻倍", "暴涨"]
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: T3
+    description: "标题使用情感刺激（正/负）"
+    weight: 10
+    check_type: emotion_match
+    params:
+      dictionary: dictionaries/emotion_words.txt
+      min_matches: 1
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: T4
+    description: "标题包含爆款/高点击率关键词"
+    weight: 10
+    check_type: keyword_match
+    params:
+      dictionary: dictionaries/hot_words.txt
+      min_matches: 1
+    applicable_platforms: [douyin, wechat, xiaohongshu, baijiahao, shipinhao, geo, all]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0

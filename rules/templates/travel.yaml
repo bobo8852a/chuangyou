@@ -1,0 +1,139 @@
+meta:
+  industry: travel
+  name: 旅游出行
+  description: 旅游攻略、酒店民宿、景点推荐类内容审核模板
+  version: "1.0"
+  content_types:
+    - copywriting
+    - video_script
+
+title_patterns:
+  preferred:
+    - pattern: ".*?(攻略|路线|指南|推荐|必去).*"
+      description: "攻略类内容"
+      score_boost: 5
+    - pattern: ".*?(小众|冷门|隐藏|人少|宝藏).*"
+      description: "差异化内容"
+      score_boost: 4
+    - pattern: ".*?(省钱|免费|低价|性价比).*"
+      description: "价格敏感"
+      score_boost: 3
+  forbidden:
+    - pattern: ".*?(最美|最好|第一|必去|绝美).*"
+      description: "绝对化用语"
+      severity: warning
+    - pattern: ".*?(免费).*(门票|景区).*"
+      description: "免费信息需核实"
+      severity: warning
+
+body_structure:
+  copywriting:
+    min_length: 500
+    max_length: 4000
+    required_sections:
+      - name: 目的地介绍
+        position: first_100_chars
+        description: "地点/景点基本信息"
+      - name: 游玩攻略
+        position: middle
+        description: "详细游玩信息"
+      - name: 实用信息
+        position: last_30%
+        description: "交通/门票/时间等"
+    recommended_elements:
+      - 交通指南
+      - 门票价格
+      - 开放时间
+      - 游玩时长
+      - 注意事项
+      - 周边推荐
+
+  video_script:
+    min_length: 400
+    max_length: 4000
+    required_sections:
+      - name: 地点预告
+        position: first_5_seconds
+        description: "目的地展示"
+      - name: 游览展示
+        position: middle
+        description: "景点/体验展示"
+      - name: 实用信息
+        position: last_20%
+        description: "攻略信息汇总"
+    time_structure:
+      - phase: 开场
+        duration: "0-5s"
+        requirement: "目的地预告/视觉吸引"
+      - phase: 展示
+        duration: "5-80%"
+        requirement: "景点/体验详细展示"
+      - phase: 攻略
+        duration: "最后20%"
+        requirement: "实用信息+互动引导"
+
+keyword_requirements:
+  min_keywords: 5
+  max_keywords: 15
+  placement:
+    - position: title
+      required: true
+      count: 1-3
+    - position: first_paragraph
+      required: true
+      count: 2-4
+    - position: body
+      required: true
+      count: 5-8
+  geo_keywords:
+    enabled: true
+    description: "旅游内容必须包含地理位置信息"
+    required_elements:
+      - 目的地名称
+      - 具体位置
+      - 交通方式
+
+platform_specific:
+  douyin:
+    video_duration:
+      min: 30
+      max: 180
+      optimal: 60
+    location_tag: required
+    music_mood: relaxed
+  xiaohongshu:
+    image_count:
+      min: 6
+      max: 9
+    route_map: encouraged
+    cost_breakdown: encouraged
+  wechat:
+    article_length:
+      min: 1500
+      max: 5000
+    structured_guide: recommended
+    map_integration: encouraged
+
+safety_keywords:
+  forbidden:
+    - "免费门票"
+    - "免票攻略"
+    - "逃票"
+    - "翻墙进入"
+    - "封闭景区"
+  sensitive_categories:
+    - 安全风险提示
+    - 门票信息核实
+    - 天气风险提醒
+  special_requirements:
+    - "高风险活动需安全提示"
+    - "季节性信息需标注时间"
+    - "价格信息需标注时效"
+
+examples:
+  good_title:
+    - "成都3天2夜攻略：人均800玩转市区+周边"
+    - "小众！这个隐藏在山里的古村落，人少景美"
+  bad_title:
+    - "中国最美景点，这辈子必去！"
+    - "免费门票攻略！教你如何逃票进景区"

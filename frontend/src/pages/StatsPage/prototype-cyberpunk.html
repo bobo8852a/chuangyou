@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEO-API 科技风格原型 - 赛博朋克</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0e17;
+      --bg-card: #111827;
+      --accent-cyan: #00f5ff;
+      --accent-pink: #ff2d92;
+      --accent-purple: #8b5cf6;
+      --accent-green: #00ff88;
+      --accent-orange: #ff8c00;
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --glow-cyan: 0 0 20px rgba(0, 245, 255, 0.5);
+      --glow-pink: 0 0 20px rgba(255, 45, 146, 0.5);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .bg-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .logo {
+      font-family: 'Orbitron', monospace;
+      font-size: 3rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: var(--glow-cyan);
+      letter-spacing: 0.2em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    .score-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .score-card {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.9), rgba(17, 24, 39, 0.7));
+      border: 1px solid rgba(0, 245, 255, 0.2);
+      border-radius: 16px;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .score-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+    }
+
+    .score-card:nth-child(2) { border-color: rgba(139, 92, 246, 0.3); }
+    .score-card:nth-child(2)::before { background: linear-gradient(90deg, transparent, var(--accent-purple), transparent); }
+    .score-card:nth-child(3) { border-color: rgba(255, 45, 146, 0.3); }
+    .score-card:nth-child(3)::before { background: linear-gradient(90deg, transparent, var(--accent-pink), transparent); }
+
+    .score-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .score-label {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.15em;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-label::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent-cyan);
+      border-radius: 50%;
+      box-shadow: var(--glow-cyan);
+    }
+
+    .score-card:nth-child(2) .score-label::before { background: var(--accent-purple); box-shadow: var(--glow-pink); }
+    .score-card:nth-child(3) .score-label::before { background: var(--accent-pink); box-shadow: var(--glow-pink); }
+
+    .score-value {
+      font-family: 'Orbitron', monospace;
+      font-size: 4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent-cyan), #fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .score-card:nth-child(2) .score-value {
+      background: linear-gradient(135deg, var(--accent-purple), #fff);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .score-card:nth-child(3) .score-value {
+      background: linear-gradient(135deg, var(--accent-pink), #fff);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .score-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+      border-radius: 3px;
+      animation: barGrow 1.5s ease-out forwards;
+      box-shadow: var(--glow-cyan);
+    }
+
+    @keyframes barGrow {
+      from { width: 0; }
+    }
+
+    .charts-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .chart-card {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.9), rgba(17, 24, 39, 0.7));
+      border: 1px solid rgba(0, 245, 255, 0.15);
+      border-radius: 16px;
+      padding: 30px;
+    }
+
+    .chart-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1rem;
+      color: var(--accent-cyan);
+      letter-spacing: 0.1em;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(0, 245, 255, 0.1);
+    }
+
+    .radar-container {
+      position: relative;
+      width: 100%;
+      height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .stat-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(0, 245, 255, 0.1);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .stat-box:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 245, 255, 0.05);
+    }
+
+    .stat-value {
+      font-family: 'Orbitron', monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .grade-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120px;
+      height: 120px;
+    }
+
+    .grade-ring svg {
+      transform: rotate(-90deg);
+    }
+
+    .grade-ring circle {
+      fill: none;
+      stroke-width: 8;
+    }
+
+    .grade-ring .bg { stroke: rgba(255, 255, 255, 0.1); }
+    .grade-ring .progress {
+      stroke: url(#gradeGradient);
+      stroke-linecap: round;
+      stroke-dasharray: 339.292;
+      stroke-dashoffset: 339.292;
+      animation: ringFill 2s ease-out forwards;
+    }
+
+    @keyframes ringFill {
+      to { stroke-dashoffset: 67.8584; }
+    }
+
+    .grade-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Orbitron', monospace;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--accent-green);
+      text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+    }
+
+    .audit-history {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.9), rgba(17, 24, 39, 0.7));
+      border: 1px solid rgba(0, 245, 255, 0.15);
+      border-radius: 16px;
+      padding: 30px;
+    }
+
+    .history-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1rem;
+      color: var(--accent-cyan);
+      letter-spacing: 0.1em;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(0, 245, 255, 0.1);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .history-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto auto;
+      align-items: center;
+      gap: 20px;
+      padding: 15px 20px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(0, 245, 255, 0.1);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .history-item:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 245, 255, 0.03);
+    }
+
+    .platform-tag {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      background: rgba(0, 245, 255, 0.1);
+      border: 1px solid rgba(0, 245, 255, 0.3);
+      border-radius: 4px;
+      color: var(--accent-cyan);
+      letter-spacing: 0.05em;
+    }
+
+    .history-title-text {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-score {
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .score-high { color: var(--accent-green); }
+    .score-mid { color: var(--accent-orange); }
+    .score-low { color: var(--accent-pink); }
+
+    .history-grade {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 1rem;
+      border-radius: 8px;
+    }
+
+    .grade-s { background: linear-gradient(135deg, #00ff88, #00f5ff); color: #000; }
+    .grade-a { background: linear-gradient(135deg, #00f5ff, #8b5cf6); color: #000; }
+    .grade-b { background: linear-gradient(135deg, #8b5cf6, #ff8c00); color: #fff; }
+    .grade-c { background: linear-gradient(135deg, #ff8c00, #ff2d92); color: #fff; }
+    .grade-d { background: linear-gradient(135deg, #ff2d92, #ff0000); color: #fff; }
+
+    .history-time {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      min-width: 70px;
+      text-align: right;
+    }
+
+    .floating-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--accent-cyan);
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: float 15s infinite;
+    }
+
+    .particle:nth-child(2) { left: 20%; animation-delay: -2s; background: var(--accent-purple); }
+    .particle:nth-child(3) { left: 40%; animation-delay: -4s; }
+    .particle:nth-child(4) { left: 60%; animation-delay: -6s; background: var(--accent-pink); }
+    .particle:nth-child(5) { left: 80%; animation-delay: -8s; background: var(--accent-green); }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="floating-particles">
+    <div class="particle" style="left: 10%"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <div class="container">
+    <header class="header">
+      <h1 class="logo">GEO-API</h1>
+      <p class="subtitle">DSO / SEO / GEO 三维内容审核平台</p>
+    </header>
+
+    <section class="score-section">
+      <div class="score-card">
+        <div class="score-label">DSO 平台分发优化</div>
+        <div class="score-value">87.5</div>
+        <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 10px;">Distribution Score Optimization</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width: 87.5%"></div></div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">SEO 搜索引擎优化</div>
+        <div class="score-value">92.3</div>
+        <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 10px;">Search Engine Optimization</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width: 92.3%; background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan)); box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);"></div></div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">GEO 生成引擎优化</div>
+        <div class="score-value">85.8</div>
+        <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 10px;">Generative Engine Optimization</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width: 85.8%; background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple)); box-shadow: 0 0 20px rgba(255, 45, 146, 0.5);"></div></div>
+      </div>
+    </section>
+
+    <section class="charts-row">
+      <div class="chart-card">
+        <div class="chart-title">// 多维能力雷达分析</div>
+        <div class="radar-container">
+          <canvas id="radarChart"></canvas>
+          <div class="grade-ring">
+            <svg width="120" height="120" viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="gradeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#00ff88"/>
+                  <stop offset="100%" style="stop-color:#00f5ff"/>
+                </linearGradient>
+              </defs>
+              <circle class="bg" cx="60" cy="60" r="54"/>
+              <circle class="progress" cx="60" cy="60" r="54"/>
+            </svg>
+            <div class="grade-text">A</div>
+          </div>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">// 核心指标</div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-value">1,284</div>
+            <div class="stat-label">累计审核</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" style="color: var(--accent-green)">94.2%</div>
+            <div class="stat-label">通过率</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" style="color: var(--accent-purple)">86.5</div>
+            <div class="stat-label">平均分</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" style="color: var(--accent-orange)">127</div>
+            <div class="stat-label">今日审核</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="audit-history">
+      <div class="history-title">// 近期审核记录</div>
+      <div class="history-list">
+        <div class="history-item">
+          <span class="platform-tag">DOUYIN</span>
+          <span class="history-title-text">成都春熙路必吃美食清单｜本地人推荐不踩雷</span>
+          <span class="history-score score-high">92.5</span>
+          <div class="history-grade grade-s">S</div>
+          <span class="history-time">3分钟前</span>
+        </div>
+        <div class="history-item">
+          <span class="platform-tag">XHS</span>
+          <span class="history-title-text">2024最全护肤成分指南｜教你选对不踩坑</span>
+          <span class="history-score score-high">88.3</span>
+          <div class="history-grade grade-a">A</div>
+          <span class="history-time">15分钟前</span>
+        </div>
+        <div class="history-item">
+          <span class="platform-tag">WECHAT</span>
+          <span class="history-title-text">在线教育平台如何通过SEO提升曝光率</span>
+          <span class="history-score score-mid">76.8</span>
+          <div class="history-grade grade-b">B</div>
+          <span class="history-time">1小时前</span>
+        </div>
+        <div class="history-item">
+          <span class="platform-tag">BAIJIA</span>
+          <span class="history-title-text">夏季旅游目的地推荐｜避暑胜地Top10</span>
+          <span class="history-score score-high">89.1</span>
+          <div class="history-grade grade-a">A</div>
+          <span class="history-time">2小时前</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('radarChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'radar',
+      data: {
+        labels: ['关键词密度', '内容结构', '标题优化', '违规检测', '可读性', '语义相关'],
+        datasets: [{
+          label: '当前内容',
+          data: [90, 85, 92, 95, 88, 87],
+          borderColor: '#00f5ff',
+          backgroundColor: 'rgba(0, 245, 255, 0.1)',
+          borderWidth: 2,
+          pointBackgroundColor: '#00f5ff',
+          pointBorderColor: '#fff',
+          pointRadius: 4
+        }, {
+          label: '行业平均',
+          data: [72, 68, 75, 82, 70, 65],
+          borderColor: '#8b5cf6',
+          backgroundColor: 'rgba(139, 92, 246, 0.05)',
+          borderWidth: 2,
+          borderDash: [5, 5],
+          pointBackgroundColor: '#8b5cf6',
+          pointRadius: 3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              color: '#94a3b8',
+              font: { family: 'Noto Sans SC' },
+              padding: 20
+            }
+          }
+        },
+        scales: {
+          r: {
+            angleLines: { color: 'rgba(0, 245, 255, 0.1)' },
+            grid: { color: 'rgba(0, 245, 255, 0.1)' },
+            pointLabels: {
+              color: '#e2e8f0',
+              font: { family: 'Noto Sans SC', size: 12 }
+            },
+            ticks: {
+              color: '#94a3b8',
+              backdropColor: 'transparent',
+              font: { size: 10 }
+            },
+            suggestedMin: 0,
+            suggestedMax: 100
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

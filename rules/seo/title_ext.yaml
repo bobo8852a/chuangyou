@@ -1,0 +1,61 @@
+rules:
+  - id: T-W1
+    description: "标题前15字包含核心词"
+    weight: 15
+    check_type: keyword_position
+    params:
+      position: first_15_chars
+      match_mode: contains
+    applicable_platforms: [wechat]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: T-W2
+    description: "标题字数12-20字"
+    weight: 10
+    check_type: word_count_range
+    params:
+      min_chars: 12
+      max_chars: 20
+    applicable_platforms: [wechat]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: T-W3
+    description: "使用三大标题模板之一"
+    weight: 15
+    check_type: template_match
+    params:
+      templates:
+        - name: "数字+痛点+方案"
+          pattern: '\d+.*(技巧|方法|招|秘诀|步骤).*'
+        - name: "场景+问题+答案"
+          pattern: '.*没流量|没曝光|排名低.*[？?].*'
+        - name: "悬念+价值+指令"
+          pattern: '(别再|不要再|千万别).*[！!]'
+    applicable_platforms: [wechat]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: T-W4
+    description: "避免标题党（感叹号≤2，避免震惊/必看/赶紧看）"
+    weight: 10
+    check_type: clickbait_detect
+    params:
+      max_exclamation: 2
+      forbidden_patterns: ["震惊", "必看", "赶紧看", "紧急通知", "刚刚", "快看"]
+    applicable_platforms: [wechat]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0

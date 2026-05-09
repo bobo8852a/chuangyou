@@ -1,0 +1,145 @@
+meta:
+  industry: education
+  name: 教育培训
+  description: 在线教育、知识付费、技能培训类内容审核模板
+  version: "1.0"
+  content_types:
+    - copywriting
+    - video_script
+
+title_patterns:
+  preferred:
+    - pattern: ".*?(方法|技巧|攻略|指南|干货).*"
+      description: "知识性内容"
+      score_boost: 5
+    - pattern: ".*?(免费|公开课|福利|资料).*"
+      description: "福利类内容"
+      score_boost: 4
+    - pattern: ".*?(小白|入门|零基础|新手).*"
+      description: "入门友好"
+      score_boost: 3
+  forbidden:
+    - pattern: ".*?(包过|保过|必过|100%通过).*"
+      description: "通过率承诺"
+      severity: error
+    - pattern: ".*?(快速|速成|几天|一个月).*(学会|掌握|精通).*"
+      description: "时间承诺"
+      severity: error
+    - pattern: ".*?(名校|名师|专家|权威).*"
+      description: "资质夸大"
+      severity: warning
+
+body_structure:
+  copywriting:
+    min_length: 400
+    max_length: 3000
+    required_sections:
+      - name: 课程/内容介绍
+        position: first_150_chars
+        description: "明确学习内容"
+      - name: 学习收获
+        position: middle
+        description: "用户能获得什么"
+      - name: 适用人群
+        position: anywhere
+        description: "适合谁学习"
+    recommended_elements:
+      - 课程大纲
+      - 学习时长
+      - 讲师背景
+      - 学员评价
+
+  video_script:
+    min_length: 500
+    max_length: 5000
+    required_sections:
+      - name: 知识点预告
+        position: first_10_seconds
+        description: "本节学习目标"
+      - name: 核心内容
+        position: middle
+        description: "知识点讲解"
+      - name: 总结回顾
+        position: last_15%
+        description: "要点总结"
+    time_structure:
+      - phase: 开场
+        duration: "0-10s"
+        requirement: "学习目标/知识点预告"
+      - phase: 讲解
+        duration: "10-85%"
+        requirement: "核心内容讲解"
+      - phase: 总结
+        duration: "最后15%"
+        requirement: "要点回顾+练习建议"
+
+keyword_requirements:
+  min_keywords: 4
+  max_keywords: 12
+  placement:
+    - position: title
+      required: true
+      count: 1-3
+    - position: first_paragraph
+      required: true
+      count: 2-3
+    - position: body
+      required: true
+      count: 4-6
+  learning_keywords:
+    enabled: true
+    description: "学习效果相关关键词"
+    examples:
+      - "实战案例"
+      - "课后练习"
+      - "答疑解惑"
+      - "学习社群"
+
+platform_specific:
+  douyin:
+    video_duration:
+      min: 60
+      max: 300
+      optimal: 120
+    knowledge_gap_hook: required
+  xiaohongshu:
+    image_count:
+      min: 5
+      max: 9
+    study_notes_style: encouraged
+    progress_sharing: encouraged
+  wechat:
+    article_length:
+      min: 1500
+      max: 5000
+    structured_content: required
+    table_of_contents: recommended
+
+safety_keywords:
+  forbidden:
+    - "包过"
+    - "保过"
+    - "必过"
+    - "100%通过"
+    - "快速拿证"
+    - "免考拿证"
+    - "代考代学"
+    - "学历提升速成"
+  sensitive_categories:
+    - 通过率承诺
+    - 时间承诺
+    - 资质夸大
+    - 虚假宣传
+  special_requirements:
+    - "不得承诺培训效果"
+    - "不得夸大师资背景"
+    - "不得虚假宣传就业前景"
+    - "学历教育需标注办学许可"
+
+examples:
+  good_title:
+    - "零基础学Python：30天入门到实战的完整路线"
+    - "考研英语阅读技巧：如何快速定位答案"
+  bad_title:
+    - "包过！考研英语保过班，不过全额退款"
+    - "7天速成Python，零基础也能精通"

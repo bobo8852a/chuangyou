@@ -1,0 +1,36 @@
+veto_items:
+  - id: G-REJ1
+    description: "无结构化元素（纯文本无表格/列表/标题层级）"
+    check_type: structured_element
+    params:
+      min_elements: 1
+    applicable_platforms: [geo, all]
+
+  - id: G-REJ2
+    description: "无任何数据支撑（全文无具体数字）"
+    check_type: data_point_count
+    params:
+      min_count: 1
+    applicable_platforms: [geo, all]
+
+  - id: G-REJ3
+    description: "模糊表达占比>50%"
+    check_type: vague_expression
+    params:
+      max_ratio: 0.5
+    applicable_platforms: [geo, all]
+
+  - id: G-REJ4
+    description: "无核心问题回答（用户提问无法从内容中找到答案）"
+    check_type: core_answer_check
+    params:
+      requires_answer: true
+      requires_llm: true
+    applicable_platforms: [geo, all]
+
+  - id: G-REJ5
+    description: "严重术语不一致（同一概念多个不同表述）"
+    check_type: terminology_consistency
+    params:
+      requires_llm: true
+    applicable_platforms: [geo, all]

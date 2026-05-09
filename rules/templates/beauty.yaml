@@ -1,0 +1,140 @@
+meta:
+  industry: beauty
+  name: 美妆护肤
+  description: 化妆品、护肤品、美容服务类内容审核模板
+  version: "1.0"
+  content_types:
+    - copywriting
+    - video_script
+
+title_patterns:
+  preferred:
+    - pattern: ".*?(实测|亲测|真实|测评|对比).*"
+      description: "真实性强调"
+      score_boost: 5
+    - pattern: ".*?(教程|手法|技巧|干货).*"
+      description: "知识性内容"
+      score_boost: 4
+    - pattern: ".*?(平价|学生党|百元内).*"
+      description: "价格敏感人群"
+      score_boost: 3
+  forbidden:
+    - pattern: ".*?(美白|祛斑|祛痘|抗衰|减肥).*效.*"
+      description: "功效承诺"
+      severity: error
+    - pattern: ".*?(永久|根除|100%|纯天然|无添加).*"
+      description: "绝对化/虚假宣传"
+      severity: error
+
+body_structure:
+  copywriting:
+    min_length: 300
+    max_length: 2500
+    required_sections:
+      - name: 产品介绍
+        position: first_100_chars
+        description: "品牌/产品名称明确"
+      - name: 使用体验
+        position: middle
+        description: "真实使用感受"
+      - name: 适用人群
+        position: anywhere
+        description: "肤质/场景适用说明"
+    recommended_elements:
+      - 成分分析
+      - 使用方法
+      - 注意事项
+      - 价格信息
+
+  video_script:
+    min_length: 400
+    max_length: 3000
+    required_sections:
+      - name: 效果展示
+        position: first_5_seconds
+        description: "前后对比或效果预览"
+      - name: 产品演示
+        position: middle
+        description: "使用过程展示"
+      - name: 注意事项
+        position: last_20%
+        description: "使用提醒"
+    time_structure:
+      - phase: 开场
+        duration: "0-5s"
+        requirement: "效果预告/痛点引入"
+      - phase: 演示
+        duration: "5-80%"
+        requirement: "详细使用过程"
+      - phase: 总结
+        duration: "最后20%"
+        requirement: "效果总结+注意事项"
+
+keyword_requirements:
+  min_keywords: 3
+  max_keywords: 10
+  placement:
+    - position: title
+      required: true
+      count: 1-2
+    - position: first_paragraph
+      required: true
+      count: 2-3
+    - position: body
+      required: false
+      count: 3-5
+  ingredient_keywords:
+    enabled: true
+    description: "成分关键词建议标注"
+    common_ingredients:
+      - "烟酰胺"
+      - "玻尿酸"
+      - "视黄醇"
+      - "水杨酸"
+      - "神经酰胺"
+
+platform_specific:
+  douyin:
+    video_duration:
+      min: 30
+      max: 180
+      optimal: 60
+    before_after_allowed: true
+    filter_disclosure: recommended
+  xiaohongshu:
+    image_count:
+      min: 4
+      max: 9
+    ingredient_analysis: encouraged
+    skin_type_disclosure: required
+  wechat:
+    article_length:
+      min: 1000
+      max: 4000
+    scientific_reference: encouraged
+
+safety_keywords:
+  forbidden:
+    - "速效美白"
+    - "永久祛斑"
+    - "根除痘痘"
+    - "100%安全"
+    - "纯天然无添加"
+    - "医疗级"
+    - "药妆"
+  sensitive_categories:
+    - 功效承诺类
+    - 医疗术语类
+    - 绝对化用语类
+  special_requirements:
+    - "化妆品不得宣传医疗作用"
+    - "特殊用途化妆品需标注批准文号"
+    - "进口化妆品需标注备案号"
+
+examples:
+  good_title:
+    - "亲测有效！这款精华用了28天的真实变化"
+    - "油皮必看！平价水乳测评，总有一款适合你"
+  bad_title:
+    - "7天速效美白！这款精华让你白成一道光"
+    - "100%祛斑神器，永久根除色斑"

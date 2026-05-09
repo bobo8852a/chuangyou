@@ -1,0 +1,20 @@
+suggestions:
+  - id: P-D1
+    description: "推荐发布时间"
+    content: "本地生活类周一至周四18:00；旅游类周四/周五18:00-20:00；通用周五18:00-20:00"
+    applicable_platforms: [douyin, xiaohongshu, shipinhao]
+
+  - id: P-D2
+    description: "发布后2小时内人工干预"
+    content: "搜索关键词→浏览→完播→点赞→收藏→评论（评论权重最高）；连续3天，每天3-4人"
+    applicable_platforms: [douyin, xiaohongshu, shipinhao]
+
+  - id: P-D3
+    description: "系列化内容每天固定时间发布"
+    content: "培养用户观看习惯，每集保持逻辑连贯性"
+    applicable_platforms: [douyin, xiaohongshu, shipinhao]
+
+  - id: P-D4
+    description: "合集封面统一风格"
+    content: "每集标题带合集名+序号，合集标题包含核心关键词"
+    applicable_platforms: [douyin]

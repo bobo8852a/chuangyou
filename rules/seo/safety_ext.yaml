@@ -1,0 +1,30 @@
+rules:
+  - id: X-W1
+    description: "医疗/金融类无资质内容屏蔽"
+    check_type: sensitive_topic_auth
+    params:
+      categories: [medical, financial]
+      requires_qualification: true
+      action: block_and_flag
+    veto: true
+    applicable_platforms: [wechat]
+    applicable_types: [copy]
+
+  - id: X-W2
+    description: "标题过度夸张词替换"
+    check_type: forbidden_word
+    params:
+      patterns: ["震惊", "必看", "不看后悔", "全宇宙", "惊呆", "吓尿"]
+      action: replace_neutral
+    veto: true
+    applicable_platforms: [wechat]
+    applicable_types: [copy]
+
+  - id: X-W3
+    description: "图片Alt文本缺失检测"
+    check_type: image_alt_check
+    params:
+      action: suggest_alt_text
+    veto: true
+    applicable_platforms: [wechat]
+    applicable_types: [copy]

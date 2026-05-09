@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440">
+  <title>原型图3-极简未来主义风</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #FAFAF9;
+      --bg-secondary: #FFFFFF;
+      --accent: #0F766E;
+      --accent-light: #14B8A6;
+      --accent-soft: rgba(15, 118, 110, 0.08);
+      --text-primary: #1C1917;
+      --text-secondary: #57534E;
+      --text-muted: #A8A29E;
+      --border-light: #E7E5E4;
+      --shadow-subtle: 0 1px 3px rgba(0,0,0,0.04);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border-light);
+      padding: 32px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      padding: 0 28px 40px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: 'Source Serif 4', serif;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .logo-text {
+      font-family: 'Source Serif 4', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.3px;
+    }
+
+    .nav { flex: 1; padding: 0 16px; }
+
+    .nav-section {
+      margin-bottom: 32px;
+    }
+
+    .nav-section-title {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0 12px;
+      margin-bottom: 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 14px;
+      font-weight: 400;
+      border-radius: var(--radius-sm);
+    }
+
+    .nav-item:hover {
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 500;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      opacity: 0.6;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      padding: 48px 56px;
+      overflow-y: auto;
+    }
+
+    .page-header {
+      margin-bottom: 48px;
+    }
+
+    .page-title {
+      font-family: 'Source Serif 4', serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Stats Row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .stat-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-trend {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .stat-value {
+      font-family: 'Source Serif 4', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Content Layout */
+    .content-layout {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 32px;
+    }
+
+    /* Form Card */
+    .form-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .form-title {
+      font-family: 'Source Serif 4', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      color: var(--text-primary);
+      font-size: 13px;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-secondary);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23A8A29E' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 32px;
+    }
+
+    /* Tags */
+    .tags-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      min-height: 40px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      background: var(--accent-soft);
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .tag-remove {
+      cursor: pointer;
+      opacity: 0.5;
+      font-size: 14px;
+    }
+
+    .tag-remove:hover { opacity: 1; }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--accent);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 12px 20px;
+      color: white;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s;
+      margin-top: 8px;
+    }
+
+    .btn-submit:hover {
+      background: #0D5F57;
+    }
+
+    /* Results Card */
+    .results-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-subtle);
+      overflow: hidden;
+    }
+
+    .results-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .results-title {
+      font-family: 'Source Serif 4', serif;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .grade-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Source Serif 4', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+      background: var(--accent);
+    }
+
+    .results-body {
+      padding: 24px;
+    }
+
+    /* Score Display */
+    .score-display {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .score-main {
+      text-align: center;
+      min-width: 100px;
+    }
+
+    .score-number {
+      font-family: 'Source Serif 4', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .score-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .score-dimensions {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dimension-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dimension-label {
+      width: 40px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .dimension-bar-bg {
+      flex: 1;
+      height: 6px;
+      background: var(--bg-primary);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .dimension-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+
+    .dimension-value {
+      width: 40px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    /* Issues List */
+    .issues-list {
+      margin-top: 8px;
+    }
+
+    .issue-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .issue-item:last-child {
+      border-bottom: none;
+    }
+
+    .issue-status {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .issue-status.success {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .issue-status.warning {
+      background: #FEF3C7;
+      color: #D97706;
+    }
+
+    .issue-status.error {
+      background: #FEE2E2;
+      color: #DC2626;
+    }
+
+    .issue-content {
+      flex: 1;
+    }
+
+    .issue-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .issue-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .issue-tag {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .issue-tag.pass {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .issue-tag.warn {
+      background: #FEF3C7;
+      color: #D97706;
+    }
+
+    /* Circular Progress (Alternative) */
+    .progress-ring {
+      position: relative;
+      width: 80px;
+      height: 80px;
+    }
+
+    .progress-ring svg {
+      transform: rotate(-90deg);
+    }
+
+    .progress-ring .bg {
+      fill: none;
+      stroke: var(--bg-primary);
+      stroke-width: 6;
+    }
+
+    .progress-ring .progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 201;
+      stroke-dashoffset: 40;
+    }
+
+    .progress-ring-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Source Serif 4', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Chart Area */
+    .chart-area {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-subtle);
+      margin-top: 24px;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .chart-title {
+      font-family: 'Source Serif 4', serif;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 20px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .legend-line {
+      width: 16px;
+      height: 2px;
+      border-radius: 1px;
+    }
+
+    .legend-line.dso { background: var(--accent); }
+    .legend-line.seo { background: #3B82F6; }
+    .legend-line.geo { background: #8B5CF6; }
+
+    /* Simple Line Chart */
+    .line-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 100px;
+      padding-top: 20px;
+    }
+
+    .line-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .line-dots {
+      display: flex;
+      gap: 4px;
+      align-items: flex-end;
+    }
+
+    .line-dot {
+      width: 6px;
+      border-radius: 3px;
+    }
+
+    .line-dot.dso { background: var(--accent); height: 60px; }
+    .line-dot.seo { background: #3B82F6; height: 75px; }
+    .line-dot.geo { background: #8B5CF6; height: 50px; }
+
+    .line-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-mark">G</div>
+        <span class="logo-text">GEO-API</span>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">
+          <div class="nav-section-title">主要功能</div>
+          <div class="nav-item active">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            <span>内容审核</span>
+          </div>
+          <div class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>历史记录</span>
+          </div>
+          <div class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+            <span>统计报表</span>
+          </div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">系统</div>
+          <div class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>系统设置</span>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="page-header">
+        <h1 class="page-title">内容审核</h1>
+        <p class="page-subtitle">DSO / SEO / GEO 三源融合智能审核</p>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+              </svg>
+            </div>
+            <span class="stat-trend">↑ 12.5%</span>
+          </div>
+          <div class="stat-value">247</div>
+          <div class="stat-label">今日审核</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <span class="stat-trend">↑ 8.3%</span>
+          </div>
+          <div class="stat-value">186</div>
+          <div class="stat-label">A级以上</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+              </svg>
+            </div>
+            <span class="stat-trend">↑ 3.2</span>
+          </div>
+          <div class="stat-value">78.6</div>
+          <div class="stat-label">平均得分</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <span class="stat-trend">↑ 2.1%</span>
+          </div>
+          <div class="stat-value">94.2%</div>
+          <div class="stat-label">通过率</div>
+        </div>
+      </div>
+
+      <!-- Content Layout -->
+      <div class="content-layout">
+        <!-- Form -->
+        <div class="form-card">
+          <h3 class="form-title">提交审核</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">平台</label>
+              <select class="form-select">
+                <option value="douyin">抖音</option>
+                <option value="wechat">公众号</option>
+                <option value="xiaohongshu">小红书</option>
+                <option value="baijiahao">百家号</option>
+                <option value="shipinhao">视频号</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">类型</label>
+              <select class="form-select">
+                <option value="copywriting">文案类</option>
+                <option value="video_script">视频脚本</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">行业</label>
+              <select class="form-select">
+                <option value="">可选</option>
+                <option value="beauty">美妆护肤</option>
+                <option value="education">教育培训</option>
+                <option value="travel">旅游攻略</option>
+                <option value="ecommerce">电商带货</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">关键词</label>
+            <div class="tags-container">
+              <span class="tag">美妆教程 <span class="tag-remove">×</span></span>
+              <span class="tag">日常护肤 <span class="tag-remove">×</span></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">标题</label>
+            <input type="text" class="form-input" value="2024夏季美妆流行趋势分析">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">正文</label>
+            <textarea class="form-textarea">夏季是美妆行业最关键的营销节点之一。随着气温升高，消费者对底妆持久度、控油效果的要求显著提升...</textarea>
+          </div>
+
+          <button class="btn-submit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+            提交审核
+          </button>
+        </div>
+
+        <!-- Results -->
+        <div class="results-card">
+          <div class="results-header">
+            <h3 class="results-title">审核报告</h3>
+            <div class="grade-badge">A</div>
+          </div>
+          <div class="results-body">
+            <!-- Score Display -->
+            <div class="score-display">
+              <div class="progress-ring">
+                <svg width="80" height="80">
+                  <circle class="bg" cx="40" cy="40" r="32"/>
+                  <circle class="progress" cx="40" cy="40" r="32"/>
+                </svg>
+                <span class="progress-ring-text">82</span>
+              </div>
+              <div class="score-dimensions">
+                <div class="dimension-row">
+                  <span class="dimension-label">DSO</span>
+                  <div class="dimension-bar-bg">
+                    <div class="dimension-bar-fill" style="width: 80%;"></div>
+                  </div>
+                  <span class="dimension-value">80.0</span>
+                </div>
+                <div class="dimension-row">
+                  <span class="dimension-label">SEO</span>
+                  <div class="dimension-bar-bg">
+                    <div class="dimension-bar-fill" style="width: 85%;"></div>
+                  </div>
+                  <span class="dimension-value">85.0</span>
+                </div>
+                <div class="dimension-row">
+                  <span class="dimension-label">GEO</span>
+                  <div class="dimension-bar-bg">
+                    <div class="dimension-bar-fill" style="width: 82%;"></div>
+                  </div>
+                  <span class="dimension-value">82.0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Issues -->
+            <div class="issues-list">
+              <div class="issue-item">
+                <div class="issue-status success">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 13l4 4L19 7"/>
+                  </svg>
+                </div>
+                <div class="issue-content">
+                  <div class="issue-title">综合评分达标</div>
+                  <div class="issue-desc">总分 82.5 分，等级 A</div>
+                </div>
+                <span class="issue-tag pass">通过</span>
+              </div>
+              <div class="issue-item">
+                <div class="issue-status warning">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                  </svg>
+                </div>
+                <div class="issue-content">
+                  <div class="issue-title">标题关键词密度不足</div>
+                  <div class="issue-desc">建议在标题前10字内添加核心关键词</div>
+                </div>
+                <span class="issue-tag warn">警告</span>
+              </div>
+              <div class="issue-item">
+                <div class="issue-status warning">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                  </svg>
+                </div>
+                <div class="issue-content">
+                  <div class="issue-title">正文结构化程度偏低</div>
+                  <div class="issue-desc">建议增加分段和使用列表格式</div>
+                </div>
+                <span class="issue-tag warn">警告</span>
+              </div>
+              <div class="issue-item">
+                <div class="issue-status success">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 13l4 4L19 7"/>
+                  </svg>
+                </div>
+                <div class="issue-content">
+                  <div class="issue-title">违禁词检测通过</div>
+                  <div class="issue-desc">未检测到违规内容</div>
+                </div>
+                <span class="issue-tag pass">通过</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart Area -->
+      <div class="chart-area">
+        <div class="chart-header">
+          <div class="chart-title">各平台审核分布</div>
+          <div class="chart-legend">
+            <div class="legend-item">
+              <span class="legend-line dso"></span>
+              <span>DSO</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-line seo"></span>
+              <span>SEO</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-line geo"></span>
+              <span>GEO</span>
+            </div>
+          </div>
+        </div>
+        <div class="line-chart">
+          <div class="line-group">
+            <div class="line-dots">
+              <div class="line-dot dso"></div>
+              <div class="line-dot seo"></div>
+              <div class="line-dot geo"></div>
+            </div>
+            <span class="line-label">抖音</span>
+          </div>
+          <div class="line-group">
+            <div class="line-dots">
+              <div class="line-dot dso"></div>
+              <div class="line-dot seo"></div>
+              <div class="line-dot geo"></div>
+            </div>
+            <span class="line-label">小红书</span>
+          </div>
+          <div class="line-group">
+            <div class="line-dots">
+              <div class="line-dot dso"></div>
+              <div class="line-dot seo"></div>
+              <div class="line-dot geo"></div>
+            </div>
+            <span class="line-label">公众号</span>
+          </div>
+          <div class="line-group">
+            <div class="line-dots">
+              <div class="line-dot dso"></div>
+              <div class="line-dot seo"></div>
+              <div class="line-dot geo"></div>
+            </div>
+            <span class="line-label">百家号</span>
+          </div>
+          <div class="line-group">
+            <div class="line-dots">
+              <div class="line-dot dso"></div>
+              <div class="line-dot seo"></div>
+              <div class="line-dot geo"></div>
+            </div>
+            <span class="line-label">视频号</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+rules:
+  - id: G5.1
+    description: "元数据完整（日期、作者、来源）"
+    weight: 30
+    check_type: metadata_complete
+    params:
+      required_fields: [date, author, source]
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "三项齐全"
+
+  - id: G5.2
+    description: "外部链接使用规范格式"
+    weight: 25
+    check_type: link_format
+    params:
+      requires_nofollow: true
+      requires_rel: true
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "使用 rel=nofollow"
+
+  - id: G5.3
+    description: "引用格式统一"
+    weight: 20
+    check_type: citation_format
+    params:
+      requires_consistent: true
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "引用格式一致"
+
+  - id: G5.4
+    description: "图片有ALT文本描述"
+    weight: 15
+    check_type: image_alt_check
+    params:
+      requires_alt: true
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "所有图片有描述性ALT"
+
+  - id: G5.5
+    description: "Schema结构化标记"
+    weight: 10
+    check_type: schema_markup_check
+    params:
+      supported_types: [Article, FAQPage, HowTo]
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "包含Article/FAQ/HowTo标记"

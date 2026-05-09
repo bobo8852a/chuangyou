@@ -1,0 +1,96 @@
+rules:
+  - id: B-W1
+    description: "金钩模型：前50字共鸣→100字核心词→分点→结尾引导"
+    weight: 15
+    check_type: golden_hook_model
+    params:
+      hook_position: first_50_chars
+      core_keyword_position: first_100_chars
+      requires_bullet_points: true
+      requires_cta_end: true
+    applicable_platforms: [wechat]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: B-W2
+    description: "段落控制在2-3行"
+    weight: 10
+    check_type: paragraph_length
+    params:
+      max_lines_per_paragraph: 3
+    applicable_platforms: [wechat]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: B-W3
+    description: "重点结论/步骤序号加粗"
+    weight: 10
+    check_type: bold_markup_detect
+    params:
+      min_bold_segments: 1
+    applicable_platforms: [wechat]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: B-W4
+    description: "每300-500字配1张高清图片"
+    weight: 10
+    check_type: image_ratio
+    params:
+      chars_per_image_min: 300
+      chars_per_image_max: 500
+    applicable_platforms: [wechat]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: B-W5
+    description: "首图按2.35:1或1:1尺寸制作"
+    weight: 5
+    check_type: advisory
+    params:
+      note: "建议首图采用2.35:1（大图）或1:1（小图）尺寸"
+    applicable_platforms: [wechat]
+    applicable_types: [copy]
+
+  - id: B-W6
+    description: "篇幅控制：非深度800-1500字，深度1500-2500字"
+    weight: 10
+    check_type: word_count_range
+    params:
+      type_non_deep:
+        min_chars: 800
+        max_chars: 1500
+      type_deep:
+        min_chars: 1500
+        max_chars: 2500
+    applicable_platforms: [wechat]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: B-W7
+    description: "结尾引导点赞+在看"
+    weight: 10
+    check_type: action_word_match
+    params:
+      patterns: ["点赞", "在看", "点赞+在看", "点个赞"]
+    applicable_platforms: [wechat]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0

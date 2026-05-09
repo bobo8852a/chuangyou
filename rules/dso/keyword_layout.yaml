@@ -1,0 +1,65 @@
+rules:
+  - id: K-D1
+    description: "封面包含核心关键词"
+    check_type: keyword_in_cover
+    params:
+      requires_cover_text: true
+    applicable_platforms: [douyin, xiaohongshu, shipinhao]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: K-D2
+    description: "话题标签精准（2-3精准词+1-2流量大词）"
+    check_type: hashtag_strategy
+    params:
+      min_precise_tags: 2
+      max_precise_tags: 3
+      min_trending_tags: 1
+      max_trending_tags: 2
+    applicable_platforms: [douyin, xiaohongshu, shipinhao]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: K-D3
+    description: "合集归属正确（一个关键词一个合集）"
+    check_type: collection_match
+    params:
+      one_keyword_per_collection: true
+    applicable_platforms: [douyin]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: K-D4
+    description: "字幕/口播中自然植入关键词"
+    check_type: keyword_in_content
+    params:
+      in_subtitle: true
+      in_voiceover: true
+    applicable_platforms: [douyin, xiaohongshu, shipinhao]
+    applicable_types: [script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: K-D5
+    description: "简介融入关键词2-3次"
+    check_type: keyword_in_bio
+    params:
+      min_occurrences: 2
+      max_occurrences: 3
+    applicable_platforms: [douyin, xiaohongshu, shipinhao]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0

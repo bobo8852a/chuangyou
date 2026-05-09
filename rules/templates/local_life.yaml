@@ -1,0 +1,127 @@
+meta:
+  industry: local_life
+  name: 本地生活
+  description: 餐饮、到店、本地服务类内容审核模板
+  version: "1.0"
+  content_types:
+    - copywriting
+    - video_script
+
+title_patterns:
+  preferred:
+    - pattern: ".*?(优惠|折扣|福利|特价|限时|秒杀).*"
+      description: "促销信息前置"
+      score_boost: 5
+    - pattern: ".*?(必吃|推荐|打卡|隐藏|宝藏).*"
+      description: "种草词汇"
+      score_boost: 3
+  forbidden:
+    - pattern: ".*?(第一|最强|最好|顶级|唯一).*"
+      description: "绝对化用语"
+      severity: error
+
+body_structure:
+  copywriting:
+    min_length: 200
+    max_length: 2000
+    required_sections:
+      - name: 开头引入
+        position: first_50_chars
+        description: "痛点或场景引入"
+      - name: 核心卖点
+        position: middle
+        description: "产品/服务核心优势"
+      - name: 行动召唤
+        position: last_100_chars
+        description: "引导用户行动"
+    recommended_elements:
+      - 地址信息
+      - 营业时间
+      - 人均消费
+      - 推荐菜品/服务
+
+  video_script:
+    min_length: 300
+    max_length: 3000
+    required_sections:
+      - name: 黄金3秒
+        position: first_3_seconds
+        description: "视觉冲击或悬念开场"
+      - name: 产品展示
+        position: middle
+        description: "核心内容展示"
+      - name: 引导互动
+        position: last_5_seconds
+        description: "点赞收藏关注引导"
+    time_structure:
+      - phase: 开场
+        duration: "0-3s"
+        requirement: "视觉冲击/悬念/痛点"
+      - phase: 内容
+        duration: "3-80%总时长"
+        requirement: "核心信息传递"
+      - phase: 收尾
+        duration: "最后20%"
+        requirement: "行动召唤/互动引导"
+
+keyword_requirements:
+  min_keywords: 3
+  max_keywords: 8
+  placement:
+    - position: title
+      required: true
+      count: 1-2
+    - position: first_paragraph
+      required: true
+      count: 1-2
+    - position: body
+      required: false
+      count: 2-4
+  geo_keywords:
+    enabled: true
+    description: "本地生活必须包含地理位置关键词"
+    examples:
+      - "北京三里屯"
+      - "上海静安寺"
+      - "成都春熙路"
+
+platform_specific:
+  douyin:
+    video_duration:
+      min: 15
+      max: 60
+      optimal: 30
+    music_required: true
+    hashtag_count: 3-5
+  xiaohongshu:
+    image_count:
+      min: 3
+      max: 9
+      optimal: 6
+    emoji_usage: encouraged
+    hashtag_count: 5-10
+  wechat:
+    article_length:
+      min: 800
+      max: 3000
+    qr_code_allowed: true
+    external_link_restricted: false
+
+safety_keywords:
+  forbidden:
+    - "包治"
+    - "根治"
+    - "百分百有效"
+    - "无副作用"
+  sensitive_categories:
+    - 医疗美容效果承诺
+    - 食品疗效宣传
+    - 价格欺诈用语
+
+examples:
+  good_title:
+    - "三里屯这家隐藏小馆，人均50吃撑！"
+    - "限时3天！这家火锅店5折开吃"
+  bad_title:
+    - "北京最好吃的餐厅，没有之一！"
+    - "全网最强优惠，错过后悔一辈子"

@@ -1,0 +1,67 @@
+rules:
+  - id: T-D1
+    description: "标题15-25字"
+    weight: 10
+    check_type: word_count_range
+    params:
+      min_chars: 15
+      max_chars: 25
+    applicable_platforms: [douyin]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: T-D2
+    description: "包含场景/人群/地域词"
+    weight: 10
+    check_type: entity_match
+    params:
+      entity_types: [scene, audience, location]
+      min_matches: 1
+    applicable_platforms: [douyin, xiaohongshu, shipinhao]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: T-D3
+    description: "采用二极管标题法（正/负刺激对撞）"
+    weight: 5
+    check_type: polarity_conflict
+    params:
+      requires_llm: true
+    applicable_platforms: [douyin, shipinhao]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: T-D4
+    description: "使用分隔符增强节奏"
+    weight: 5
+    check_type: delimiter_check
+    params:
+      delimiters: ["|", "·", "｜", "、"]
+    applicable_platforms: [douyin, xiaohongshu, shipinhao]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+
+  - id: T-D5
+    description: "符合行业标题模板"
+    weight: 10
+    check_type: template_match
+    params:
+      templates_dir: templates/
+    applicable_platforms: [douyin, xiaohongshu, shipinhao]
+    applicable_types: [copy, script]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0

@@ -1,0 +1,71 @@
+rules:
+  - id: G2.1
+    description: "使用专业术语并定义"
+    weight: 20
+    check_type: terminology_definition
+    params:
+      requires_definition: true
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "核心术语有明确定义"
+
+  - id: G2.2
+    description: "引用权威机构/数据来源"
+    weight: 25
+    check_type: citation_detect
+    params:
+      min_per_500_chars: 1
+      patterns: ["根据", "据", "数据显示", "研究显示", "报告指出", "统计"]
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "每500字≥1个权威引用"
+
+  - id: G2.3
+    description: "作者/机构信息完整"
+    weight: 15
+    check_type: metadata_complete
+    params:
+      required_fields: [publisher, date, source]
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "包含发布者、日期、来源"
+
+  - id: G2.4
+    description: "行业对标数据"
+    weight: 20
+    check_type: benchmarking_data
+    params:
+      requires_comparison: true
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "包含对比数据"
+
+  - id: G2.5
+    description: "案例证据支撑"
+    weight: 20
+    check_type: case_evidence
+    params:
+      requires_examples: true
+    applicable_platforms: [geo, all]
+    applicable_types: [copy]
+    scoring:
+      full: 100
+      partial: 50
+      none: 0
+    pass_standard: "关键结论有案例支撑"
